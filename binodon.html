@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>বিনোদন | আজকেরখবর</title>
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+
+    *{
+      box-sizing:border-box;
+    }
+
+    body{
+      margin:0;
+      background:#f5f5f5;
+      color:#222;
+      font-family:"Noto Sans Bengali",Arial,sans-serif;
+    }
+
+    /* TOP BAR */
+
+    .topbar{
+      background:#111;
+      color:#ddd;
+      padding:8px 0;
+      font-size:14px;
+    }
+
+    /* NAVBAR */
+
+    .navbar{
+      background:#fff;
+      border-bottom:1px solid #ddd;
+    }
+
+    .navbar-brand{
+      color:#d71920 !important;
+      font-size:30px;
+      font-weight:900;
+    }
+
+    .navbar-brand span{
+      color:#222;
+    }
+
+    .nav-link{
+      color:#222 !important;
+      font-weight:600;
+    }
+
+    .nav-link:hover,
+    .nav-link.active{
+      color:#d71920 !important;
+    }
+
+    .search-btn{
+      border:0;
+      background:#d71920;
+      color:white;
+      width:42px;
+      height:42px;
+      border-radius:50%;
+    }
+    
+     /* BREAKING */
+    .breaking{
+      background:#d71920;
+      color:#fff;
+      padding:10px 0;
+    }
+
+    .breaking-title{
+      background:#111;
+      padding:7px 15px;
+      font-weight:bold;
+      margin-right:15px;
+    }
+
+    /* HEADER */
+
+    .page-header{
+      background:#fff;
+      padding:40px 0;
+      border-bottom:1px solid #ddd;
+    }
+
+    .page-header h1{
+      font-size:42px;
+      font-weight:900;
+      border-left:6px solid #d71920;
+      padding-left:15px;
+      margin:0;
+    }
+
+    .page-header p{
+      color:#777;
+      margin:10px 0 0 22px;
+    }
+
+    /* FEATURE */
+
+    .featured{
+      background:#fff;
+      margin-top:30px;
+      border-radius:10px;
+      overflow:hidden;
+    }
+
+    .featured img{
+      width:100%;
+      height:430px;
+      object-fit:cover;
+    }
+
+    .featured-content{
+      padding:25px;
+    }
+
+    .tag{
+      display:inline-block;
+      background:#d71920;
+      color:white;
+      padding:5px 12px;
+      border-radius:4px;
+      font-size:13px;
+      margin-bottom:10px;
+    }
+
+    .featured h2{
+      font-size:30px;
+      font-weight:900;
+      line-height:1.45;
+    }
+
+    .featured p{
+      color:#777;
+      line-height:1.8;
+    }
+
+    .date{
+      color:#999;
+      font-size:13px;
+    }
+
+    /* SECTION TITLE */
+
+    .section-title{
+      margin:45px 0 20px;
+      border-left:5px solid #d71920;
+      padding-left:12px;
+      font-weight:900;
+    }
+
+    /* NEWS CARD */
+
+    .news-card{
+      background:#fff;
+      height:100%;
+      border-radius:8px;
+      overflow:hidden;
+      border:1px solid #eee;
+      transition:.3s;
+    }
+
+    .news-card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 8px 22px rgba(0,0,0,.1);
+    }
+
+    .news-card img{
+      width:100%;
+      height:200px;
+      object-fit:cover;
+    }
+
+    .news-content{
+      padding:18px;
+    }
+
+    .news-content h3{
+      font-size:19px;
+      font-weight:800;
+      line-height:1.5;
+    }
+
+    .news-content p{
+      color:#777;
+      font-size:14px;
+      line-height:1.6;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar{
+      background:#fff;
+      padding:20px;
+      border-radius:8px;
+      margin-top:30px;
+    }
+
+    .sidebar-title{
+      font-size:22px;
+      font-weight:900;
+      border-left:5px solid #d71920;
+      padding-left:10px;
+      margin-bottom:5px;
+    }
+
+    .popular{
+      display:flex;
+      gap:13px;
+      padding:15px 0;
+      border-bottom:1px solid #eee;
+    }
+
+    .popular img{
+      width:95px;
+      height:70px;
+      object-fit:cover;
+      border-radius:5px;
+    }
+
+    .popular h6{
+      font-weight:700;
+      line-height:1.4;
+      margin:0;
+    }
+
+    /* ENTERTAINMENT MENU */
+
+    .ent-menu{
+      background:#fff;
+      padding:20px;
+      border-radius:8px;
+      margin-top:30px;
+    }
+
+    .ent-menu a{
+      display:inline-block;
+      text-decoration:none;
+      color:#333;
+      border:1px solid #ddd;
+      padding:8px 15px;
+      border-radius:20px;
+      margin:4px;
+      font-size:14px;
+      transition:.3s;
+    }
+
+    .ent-menu a:hover{
+      background:#d71920;
+      border-color:#d71920;
+      color:#fff;
+    }
+
+    /* VIDEO BOX */
+
+    .video-box{
+      background:#111;
+      color:#fff;
+      padding:25px;
+      border-radius:8px;
+      margin-top:25px;
+    }
+
+    .video-box i{
+      color:#d71920;
+      font-size:32px;
+    }
+
+    .video-box h4{
+      margin-top:12px;
+      font-weight:800;
+    }
+
+    .video-box p{
+      color:#aaa;
+      line-height:1.7;
+    }
+
+    /* PAGINATION */
+
+    .page-link{
+      color:#d71920;
+    }
+
+    .page-item.active .page-link{
+      background:#d71920;
+      border-color:#d71920;
+      color:white;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#111;
+      color:#aaa;
+      padding:50px 0 20px;
+      margin-top:60px;
+    }
+
+    footer h3{
+      color:white;
+      font-weight:900;
+    }
+
+    footer a{
+      display:block;
+      color:#aaa;
+      text-decoration:none;
+      margin:8px 0;
+    }
+
+    footer a:hover{
+      color:white;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px){
+
+      .page-header h1{
+        font-size:32px;
+      }
+
+      .featured img{
+        height:300px;
+      }
+
+      .featured h2{
+        font-size:24px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+<!-- TOP BAR -->
+
+<div class="topbar">
+
+  <div class="container d-flex justify-content-between">
+
+    <span>
+      শনিবার, ২৯ আগস্ট ২০২৬
+    </span>
+
+    <span>
+      <i class="fa-solid fa-cloud-sun"></i>
+      ঢাকা ৩১°C
+    </span>
+
+  </div>
+
+</div>
+
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+
+  <div class="container">
+
+    <a class="navbar-brand" href="#">
+      আজকের<span>খবর</span>
+    </a>
+
+    <button
+      class="navbar-toggler"
+      data-bs-toggle="collapse"
+      data-bs-target="#menu">
+
+      <span class="navbar-toggler-icon"></span>
+
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+
+      <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">হোম</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="jatio.html">জাতীয়</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="rajniti.html">রাজনীতি</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="antorjatik.html">আন্তর্জাতিক</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="khela.html">খেলা</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="binodon.html">বিনোদন</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="projukti.html">প্রযুক্তি</a>
+        </li>
+
+      </ul>
+
+      <button class="search-btn ms-lg-3 mt-3 mt-lg-0">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+
+    </div>
+
+  </div>
+
+</nav>
+
+
+<!-- BREAKING NEWS -->
+<div class="breaking">
+
+  <div class="container d-flex align-items-center">
+
+    <span class="breaking-title">
+      ব্রেকিং নিউজ
+    </span>
+
+    <marquee>
+      দেশের বিভিন্ন স্থানে বৃষ্টির সম্ভাবনা | নতুন শিক্ষাবর্ষে শিক্ষা প্রতিষ্ঠানে নতুন পরিকল্পনা | খেলাধুলায় ব্যস্ত সময় পার করছে বাংলাদেশ
+    </marquee>
+
+  </div>
+
+</div>
+
+
+<!-- PAGE HEADER -->
+
+<div class="page-header">
+
+  <div class="container">
+
+    <h1>
+      বিনোদন
+    </h1>
+
+    <p>
+      সিনেমা, নাটক, গান ও তারকাদের সর্বশেষ খবর
+    </p>
+
+  </div>
+
+</div>
+
+
+<!-- MAIN CONTENT -->
+
+<section>
+
+  <div class="container">
+
+    <div class="row g-4">
+
+
+      <!-- LEFT CONTENT -->
+
+      <div class="col-lg-8">
+
+
+        <!-- FEATURED -->
+
+        <div class="featured">
+
+          <img
+          src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=80"
+          alt="বিনোদন সংবাদ">
+
+          <div class="featured-content">
+
+            <span class="tag">
+              সিনেমা
+            </span>
+
+            <h2>
+              নতুন সিনেমা নিয়ে দর্শকদের মধ্যে বাড়ছে আগ্রহ
+            </h2>
+
+            <p>
+              নতুন সিনেমা, অভিনয়শিল্পীদের কাজ এবং
+              বিনোদন জগতের সাম্প্রতিক নানা খবর নিয়ে
+              দর্শকদের মধ্যে তৈরি হয়েছে ব্যাপক আগ্রহ।
+            </p>
+
+            <span class="date">
+              <i class="fa-regular fa-clock"></i>
+              ১ ঘণ্টা আগে
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- LATEST -->
+
+        <h3 class="section-title">
+          বিনোদনের সর্বশেষ খবর
+        </h3>
+
+
+        <div class="row g-4">
+
+
+          <!-- CARD 1 -->
+
+          <div class="col-md-6">
+
+            <div class="news-card">
+
+              <img
+              src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=700&q=80">
+
+              <div class="news-content">
+
+                <span class="tag">
+                  সিনেমা
+                </span>
+
+                <h3>
+                  নতুন ছবির শুটিং শুরু, থাকছেন জনপ্রিয় তারকারা
+                </h3>
+
+                <p>
+                  নতুন চলচ্চিত্রের শুটিং ঘিরে নির্মাতা ও
+                  অভিনয়শিল্পীদের মধ্যে চলছে ব্যস্ততা।
+                </p>
+
+                <span class="date">
+                  ২ ঘণ্টা আগে
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- CARD 2 -->
+
+          <div class="col-md-6">
+
+            <div class="news-card">
+
+              <img
+              src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=700&q=80">
+
+              <div class="news-content">
+
+                <span class="tag">
+                  গান
+                </span>
+
+                <h3>
+                  নতুন গান নিয়ে শ্রোতাদের সামনে হাজির হচ্ছেন শিল্পী
+                </h3>
+
+                <p>
+                  নতুন গান প্রকাশের পর শ্রোতাদের কাছ থেকে
+                  পাওয়া যাচ্ছে ইতিবাচক প্রতিক্রিয়া।
+                </p>
+
+                <span class="date">
+                  ৩ ঘণ্টা আগে
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- CARD 3 -->
+
+          <div class="col-md-6">
+
+            <div class="news-card">
+
+              <img
+              src="https://images.unsplash.com/photo-1598899134739-24c46f58b8b7?auto=format&fit=crop&w=700&q=80">
+
+              <div class="news-content">
+
+                <span class="tag">
+                  সিনেমা
+                </span>
+
+                <h3>
+                  মুক্তির অপেক্ষায় নতুন চলচ্চিত্র
+                </h3>
+
+                <p>
+                  সিনেমাটির ট্রেলার প্রকাশের পর দর্শকদের মধ্যে
+                  তৈরি হয়েছে ব্যাপক আগ্রহ।
+                </p>
+
+                <span class="date">
+                  ৪ ঘণ্টা আগে
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- CARD 4 -->
+
+          <div class="col-md-6">
+
+            <div class="news-card">
+
+              <img
+              src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=700&q=80">
+
+              <div class="news-content">
+
+                <span class="tag">
+                  নাটক
+                </span>
+
+                <h3>
+                  নতুন নাটকে ভিন্ন চরিত্রে জনপ্রিয় অভিনেতা
+                </h3>
+
+                <p>
+                  নতুন গল্প ও চরিত্র নিয়ে দর্শকদের সামনে
+                  আসছেন জনপ্রিয় অভিনয়শিল্পী।
+                </p>
+
+                <span class="date">
+                  ৫ ঘণ্টা আগে
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- CARD 5 -->
+
+          <div class="col-md-6">
+
+            <div class="news-card">
+
+              <img
+              src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=700&q=80">
+
+              <div class="news-content">
+
+                <span class="tag">
+                  মিউজিক
+                </span>
+
+                <h3>
+                  কনসার্টে প্রিয় শিল্পীদের গান শুনতে দর্শকদের ভিড়
+                </h3>
+
+                <p>
+                  জমকালো আয়োজনের কনসার্টে অংশ নিয়েছেন
+                  দেশের জনপ্রিয় কয়েকজন শিল্পী।
+                </p>
+
+                <span class="date">
+                  ৬ ঘণ্টা আগে
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- CARD 6 -->
+
+          <div class="col-md-6">
+
+            <div class="news-card">
+
+              <img
+              src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=700&q=80">
+
+              <div class="news-content">
+
+                <span class="tag">
+                  বিনোদন
+                </span>
+
+                <h3>
+                  তারকাদের নতুন কাজ নিয়ে ভক্তদের মধ্যে উচ্ছ্বাস
+                </h3>
+
+                <p>
+                  নতুন প্রজেক্টের খবর প্রকাশের পর সামাজিক
+                  মাধ্যমে চলছে নানা আলোচনা।
+                </p>
+
+                <span class="date">
+                  ৭ ঘণ্টা আগে
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+        </div>
+
+
+        <!-- PAGINATION -->
+
+        <nav class="mt-5">
+
+          <ul class="pagination justify-content-center">
+
+            <li class="page-item disabled">
+              <a class="page-link">
+                আগের
+              </a>
+            </li>
+
+            <li class="page-item active">
+              <a class="page-link">
+                ১
+              </a>
+            </li>
+
+            <li class="page-item">
+              <a class="page-link">
+                ২
+              </a>
+            </li>
+
+            <li class="page-item">
+              <a class="page-link">
+                ৩
+              </a>
+            </li>
+
+            <li class="page-item">
+              <a class="page-link">
+                পরের
+              </a>
+            </li>
+
+          </ul>
+
+        </nav>
+
+
+      </div>
+
+
+      <!-- RIGHT SIDEBAR -->
+
+      <div class="col-lg-4">
+
+
+        <!-- CATEGORY -->
+
+        <div class="ent-menu">
+
+          <h3 class="sidebar-title">
+            বিনোদনের বিভাগ
+          </h3>
+
+          <a href="#">
+            সিনেমা
+          </a>
+
+          <a href="#">
+            নাটক
+          </a>
+
+          <a href="#">
+            গান
+          </a>
+
+          <a href="#">
+            মিউজিক
+          </a>
+
+          <a href="#">
+            তারকা
+          </a>
+
+          <a href="#">
+            টিভি
+          </a>
+
+        </div>
+
+
+        <!-- POPULAR -->
+
+        <div class="sidebar">
+
+          <h3 class="sidebar-title">
+            জনপ্রিয় খবর
+          </h3>
+
+
+          <div class="popular">
+
+            <img
+            src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=300&q=80">
+
+            <h6>
+              নতুন সিনেমা নিয়ে দর্শকদের আগ্রহ
+            </h6>
+
+          </div>
+
+
+          <div class="popular">
+
+            <img
+            src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=300&q=80">
+
+            <h6>
+              নতুন চলচ্চিত্রের শুটিং শুরু
+            </h6>
+
+          </div>
+
+
+          <div class="popular">
+
+            <img
+            src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=300&q=80">
+
+            <h6>
+              নতুন গান নিয়ে শ্রোতাদের উচ্ছ্বাস
+            </h6>
+
+          </div>
+
+
+          <div class="popular">
+
+            <img
+            src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=300&q=80">
+
+            <h6>
+              নতুন নাটকে জনপ্রিয় অভিনেতা
+            </h6>
+
+          </div>
+
+
+          <div class="popular">
+
+            <img
+            src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=300&q=80">
+
+            <h6>
+              জমকালো কনসার্টে দর্শকদের ভিড়
+            </h6>
+
+          </div>
+
+        </div>
+
+
+        <!-- VIDEO BOX -->
+
+        <div class="video-box">
+
+          <i class="fa-solid fa-circle-play"></i>
+
+          <h4>
+            বিনোদন ভিডিও
+          </h4>
+
+          <p>
+            সিনেমা, গান, নাটক ও তারকাদের
+            বিভিন্ন ভিডিও দেখতে আমাদের
+            ভিডিও বিভাগে চোখ রাখুন।
+          </p>
+
+        </div>
+
+
+        <!-- AD -->
+
+        <div
+        class="text-center p-5 mt-4"
+        style="background:#ddd;border-radius:8px;color:#888;">
+
+          <i class="fa-solid fa-rectangle-ad fa-2x"></i>
+
+          <p class="mb-0 mt-2">
+            Advertisement
+          </p>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="container">
+
+    <div class="row g-4">
+
+
+      <div class="col-md-6">
+
+        <h3>
+          আজকেরখবর
+        </h3>
+
+        <p>
+          দেশের ও বিশ্বের সর্বশেষ সংবাদ জানতে
+          আমাদের সঙ্গে থাকুন।
+        </p>
+
+      </div>
+
+
+      <div class="col-md-3">
+
+        <h5 class="text-white">
+          বিভাগ
+        </h5>
+
+        <a href="#">
+          জাতীয়
+        </a>
+
+        <a href="#">
+          রাজনীতি
+        </a>
+
+        <a href="#">
+          আন্তর্জাতিক
+        </a>
+
+        <a href="#">
+          খেলা
+        </a>
+
+        <a href="#">
+          বিনোদন
+        </a>
+
+      </div>
+
+
+      <div class="col-md-3">
+
+        <h5 class="text-white">
+          যোগাযোগ
+        </h5>
+
+        <p>
+          <i class="fa-solid fa-envelope"></i>
+          news@example.com
+        </p>
+
+        <p>
+          <i class="fa-solid fa-phone"></i>
+          +880 1XXX-XXXXXX
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <hr>
+
+    <p class="text-center mb-0">
+      © 2026 আজকেরখবর — সর্বস্বত্ব সংরক্ষিত
+    </p>
+
+  </div>
+
+</footer>
+
+
+<!-- BOOTSTRAP JS -->
+
+<script
+src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+
+</html>
+```

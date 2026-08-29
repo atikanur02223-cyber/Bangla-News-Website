@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>জাতীয় সংবাদ | আজকেরখবর</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    *{
+      box-sizing:border-box;
+    }
+
+    body{
+      margin:0;
+      background:#f5f5f5;
+      color:#222;
+      font-family:"Noto Sans Bengali", Arial, sans-serif;
+    }
+
+    /* Top */
+    .top{
+      background:#111;
+      color:#ddd;
+      padding:8px 0;
+      font-size:14px;
+    }
+
+    /* Navbar */
+    .navbar{
+      background:#fff;
+      border-bottom:1px solid #ddd;
+    }
+
+    .navbar-brand{
+      font-size:30px;
+      font-weight:800;
+      color:#d71920 !important;
+    }
+
+    .navbar-brand span{
+      color:#222;
+    }
+
+    .nav-link{
+      color:#222 !important;
+      font-weight:600;
+    }
+
+    .nav-link:hover{
+      color:#d71920 !important;
+    }
+
+    .search-btn{
+      border:0;
+      background:#d71920;
+      color:white;
+      width:42px;
+      height:42px;
+      border-radius:50%;
+    }
+
+    /* BREAKING */
+    .breaking{
+      background:#d71920;
+      color:#fff;
+      padding:10px 0;
+    }
+
+    .breaking-title{
+      background:#111;
+      padding:7px 15px;
+      font-weight:bold;
+      margin-right:15px;
+    }
+
+    /* Page Header */
+    .page-header{
+      background:#fff;
+      padding:35px 0;
+      border-bottom:1px solid #ddd;
+    }
+
+    .page-header h1{
+      font-size:38px;
+      font-weight:800;
+      margin:0;
+      border-left:6px solid #d71920;
+      padding-left:15px;
+    }
+
+    .page-header p{
+      color:#777;
+      margin:10px 0 0 22px;
+    }
+
+    /* Main News */
+    .main-news{
+      background:#fff;
+      border-radius:8px;
+      overflow:hidden;
+      margin-top:30px;
+    }
+
+    .main-news img{
+      width:100%;
+      height:380px;
+      object-fit:cover;
+    }
+
+    .main-content{
+      padding:22px;
+    }
+
+    .tag{
+      display:inline-block;
+      background:#d71920;
+      color:#fff;
+      padding:5px 12px;
+      border-radius:4px;
+      font-size:13px;
+      margin-bottom:10px;
+    }
+
+    .main-content h2{
+      font-size:28px;
+      font-weight:800;
+      line-height:1.4;
+    }
+
+    .main-content p{
+      color:#777;
+      line-height:1.7;
+    }
+
+    .date{
+      color:#999;
+      font-size:13px;
+    }
+
+    /* News Cards */
+    .news-card{
+      background:#fff;
+      border-radius:8px;
+      overflow:hidden;
+      height:100%;
+      border:1px solid #eee;
+      transition:.3s;
+    }
+
+    .news-card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 8px 20px rgba(0,0,0,.1);
+    }
+
+    .news-card img{
+      width:100%;
+      height:190px;
+      object-fit:cover;
+    }
+
+    .news-content{
+      padding:18px;
+    }
+
+    .news-content h4{
+      font-size:19px;
+      font-weight:700;
+      line-height:1.5;
+    }
+
+    .news-content p{
+      color:#777;
+      font-size:14px;
+    }
+
+    /* Sidebar */
+    .sidebar{
+      background:#fff;
+      margin-top:30px;
+      padding:20px;
+      border-radius:8px;
+    }
+
+    .sidebar-title{
+      font-size:22px;
+      font-weight:800;
+      border-left:5px solid #d71920;
+      padding-left:10px;
+      margin-bottom:10px;
+    }
+
+    .latest{
+      display:flex;
+      gap:12px;
+      padding:15px 0;
+      border-bottom:1px solid #eee;
+    }
+
+    .number{
+      font-size:25px;
+      font-weight:800;
+      color:#d71920;
+    }
+
+    .latest h6{
+      font-weight:700;
+      line-height:1.5;
+      margin:0;
+    }
+
+    /* Pagination */
+    .pagination{
+      margin-top:40px;
+    }
+
+    .page-link{
+      color:#d71920;
+    }
+
+    .active .page-link{
+      background:#d71920;
+      border-color:#d71920;
+      color:#fff;
+    }
+
+    /* Footer */
+    footer{
+      background:#111;
+      color:#aaa;
+      padding:45px 0 20px;
+      margin-top:60px;
+    }
+
+    footer h3{
+      color:#fff;
+      font-weight:800;
+    }
+
+    footer a{
+      color:#aaa;
+      text-decoration:none;
+      display:block;
+      margin:8px 0;
+    }
+
+    footer a:hover{
+      color:#fff;
+    }
+  </style>
+</head>
+
+<body>
+
+
+<!-- TOP BAR -->
+<div class="top">
+  <div class="container d-flex justify-content-between">
+    <span>শনিবার, ২৯ আগস্ট ২০২৬</span>
+    <span>
+      <i class="fa-solid fa-cloud-sun"></i>
+      ঢাকা ৩১°C
+    </span>
+  </div>
+</div>
+
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+
+  <div class="container">
+
+    <a class="navbar-brand" href="#">
+      আজকের<span>খবর</span>
+    </a>
+
+    <button
+      class="navbar-toggler"
+      data-bs-toggle="collapse"
+      data-bs-target="#menu">
+
+      <span class="navbar-toggler-icon"></span>
+
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+
+      <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">হোম</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="jatio.html">জাতীয়</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="rajniti.html">রাজনীতি</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="antorjatik.html">আন্তর্জাতিক</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="khela.html">খেলা</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="binodon.html">বিনোদন</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="projukti.html">প্রযুক্তি</a>
+        </li>
+
+      </ul>
+
+      <button class="search-btn ms-lg-3 mt-3 mt-lg-0">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+
+    </div>
+
+  </div>
+
+</nav>
+
+
+<!-- BREAKING NEWS -->
+<div class="breaking">
+
+  <div class="container d-flex align-items-center">
+
+    <span class="breaking-title">
+      ব্রেকিং নিউজ
+    </span>
+
+    <marquee>
+      দেশের বিভিন্ন স্থানে বৃষ্টির সম্ভাবনা | নতুন শিক্ষাবর্ষে শিক্ষা প্রতিষ্ঠানে নতুন পরিকল্পনা | খেলাধুলায় ব্যস্ত সময় পার করছে বাংলাদেশ
+    </marquee>
+
+  </div>
+
+</div>
+
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+
+  <div class="container">
+
+    <h1>জাতীয় সংবাদ</h1>
+
+    <p>
+      দেশের সর্বশেষ গুরুত্বপূর্ণ খবর ও আপডেট
+    </p>
+
+  </div>
+
+</div>
+
+
+<!-- CONTENT -->
+<section class="py-4">
+
+  <div class="container">
+
+    <div class="row g-4">
+
+
+      <!-- LEFT -->
+      <div class="col-lg-8">
+
+
+        <!-- FEATURED NEWS -->
+        <div class="main-news">
+
+          <img
+          src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1200&q=80"
+          alt="জাতীয় সংবাদ">
+
+          <div class="main-content">
+
+            <span class="tag">
+              জাতীয়
+            </span>
+
+            <h2>
+              দেশের উন্নয়ন ও অগ্রগতিতে নতুন পরিকল্পনা, বাড়ছে সম্ভাবনা
+            </h2>
+
+            <p>
+              দেশের বিভিন্ন খাতে উন্নয়ন কার্যক্রম আরও গতিশীল করার
+              লক্ষ্যে নেওয়া হচ্ছে নতুন নতুন উদ্যোগ।
+            </p>
+
+            <span class="date">
+              <i class="fa-regular fa-clock"></i>
+              ২ ঘণ্টা আগে
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- NEWS TITLE -->
+        <h3 class="mt-5 mb-4"
+        style="font-weight:800;border-left:5px solid #d71920;padding-left:12px;">
+          জাতীয় বিভাগের সর্বশেষ
+        </h3>
+
+
+        <!-- CARDS -->
+        <div class="row g-4">
+
+
+          <!-- CARD 1 -->
+          <div class="col-md-6">
+
+            <div class="news-card">
+
+              <img
+              src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=700&q=80">
+
+              <div class="news-content">
+
+                <span class="tag">
+                  জাতীয়
+                </span>
+
+                <h4>
+                  দেশের বিভিন্ন অঞ্চলে উন্নয়ন প্রকল্পের কাজ এগিয়ে চলছে
+                </h4>
+
+                <p>
+                  গুরুত্বপূর্ণ প্রকল্পগুলো দ্রুত বাস্তবায়নে নেওয়া হচ্ছে
+                  নানা পদক্ষেপ।
+                </p>
+
+                <span class="date">
+                  ১ ঘণ্টা আগে
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- CARD 2 -->
+          <div class="col-md-6">
+
+            <div class="news-card">
+
+              <img
+              src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=700&q=80">
+
+              <div class="news-content">
+
+                <span class="tag">
+                  জাতীয়
+                </span>
+
+                <h4>
+                  নতুন নীতিমালা নিয়ে সংশ্লিষ্টদের মধ্যে আলোচনা
+                </h4>
+
+                <p>
+                  নতুন সিদ্ধান্ত বাস্তবায়নে সংশ্লিষ্টদের মতামত নেওয়া হচ্ছে।
+                </p>
+
+                <span class="date">
+                  ৩ ঘণ্টা আগে
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- CARD 3 -->
+          <div class="col-md-6">
+
+            <div class="news-card">
+
+              <img
+              src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=700&q=80">
+
+              <div class="news-content">
+
+                <span class="tag">
+                  জাতীয়
+                </span>
+
+                <h4>
+                  কর্মসংস্থান বাড়াতে নতুন উদ্যোগ নেওয়ার পরিকল্পনা
+                </h4>
+
+                <p>
+                  তরুণদের জন্য নতুন সুযোগ তৈরিতে বিভিন্ন উদ্যোগ নিয়ে
+                  কাজ চলছে।
+                </p>
+
+                <span class="date">
+                  ৪ ঘণ্টা আগে
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- CARD 4 -->
+          <div class="col-md-6">
+
+            <div class="news-card">
+
+              <img
+              src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=700&q=80">
+
+              <div class="news-content">
+
+                <span class="tag">
+                  জাতীয়
+                </span>
+
+                <h4>
+                  প্রশাসনিক কার্যক্রমে আরও গতি আনার উদ্যোগ
+                </h4>
+
+                <p>
+                  নাগরিক সেবা আরও সহজ ও দ্রুত করতে নেওয়া হচ্ছে নতুন
+                  পরিকল্পনা।
+                </p>
+
+                <span class="date">
+                  ৫ ঘণ্টা আগে
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- CARD 5 -->
+          <div class="col-md-6">
+
+            <div class="news-card">
+
+              <img
+              src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=700&q=80">
+
+              <div class="news-content">
+
+                <span class="tag">
+                  শিক্ষা
+                </span>
+
+                <h4>
+                  শিক্ষার্থীদের জন্য নতুন সুযোগ তৈরিতে উদ্যোগ
+                </h4>
+
+                <p>
+                  শিক্ষা খাতে মানোন্নয়ন ও নতুন সুযোগ তৈরিতে চলছে কাজ।
+                </p>
+
+                <span class="date">
+                  ৬ ঘণ্টা আগে
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- CARD 6 -->
+          <div class="col-md-6">
+
+            <div class="news-card">
+
+              <img
+              src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80">
+
+              <div class="news-content">
+
+                <span class="tag">
+                  প্রযুক্তি
+                </span>
+
+                <h4>
+                  সরকারি সেবায় প্রযুক্তির ব্যবহার আরও বাড়ানোর পরিকল্পনা
+                </h4>
+
+                <p>
+                  ডিজিটাল সেবা আরও সহজ করতে প্রযুক্তিনির্ভর বিভিন্ন
+                  উদ্যোগ নেওয়া হচ্ছে।
+                </p>
+
+                <span class="date">
+                  ৭ ঘণ্টা আগে
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- PAGINATION -->
+        <nav>
+
+          <ul class="pagination justify-content-center">
+
+            <li class="page-item disabled">
+              <a class="page-link">আগের</a>
+            </li>
+
+            <li class="page-item active">
+              <a class="page-link" href="#">১</a>
+            </li>
+
+            <li class="page-item">
+              <a class="page-link" href="#">২</a>
+            </li>
+
+            <li class="page-item">
+              <a class="page-link" href="#">৩</a>
+            </li>
+
+            <li class="page-item">
+              <a class="page-link" href="#">পরের</a>
+            </li>
+
+          </ul>
+
+        </nav>
+
+      </div>
+
+
+      <!-- RIGHT SIDEBAR -->
+      <div class="col-lg-4">
+
+        <div class="sidebar">
+
+          <h3 class="sidebar-title">
+            জনপ্রিয় খবর
+          </h3>
+
+
+          <div class="latest">
+
+            <span class="number">01</span>
+
+            <h6>
+              দেশের অর্থনীতিতে ইতিবাচক পরিবর্তনের আশা
+            </h6>
+
+          </div>
+
+
+          <div class="latest">
+
+            <span class="number">02</span>
+
+            <h6>
+              নতুন উদ্যোগ নিয়ে সংশ্লিষ্টদের মধ্যে আলোচনা
+            </h6>
+
+          </div>
+
+
+          <div class="latest">
+
+            <span class="number">03</span>
+
+            <h6>
+              তরুণদের জন্য কর্মসংস্থানে নতুন সুযোগ
+            </h6>
+
+          </div>
+
+
+          <div class="latest">
+
+            <span class="number">04</span>
+
+            <h6>
+              শিক্ষা খাতে আসছে নতুন পরিবর্তন
+            </h6>
+
+          </div>
+
+
+          <div class="latest">
+
+            <span class="number">05</span>
+
+            <h6>
+              নাগরিক সেবাকে আরও সহজ করার উদ্যোগ
+            </h6>
+
+          </div>
+
+        </div>
+
+
+        <!-- AD BOX -->
+        <div class="mt-4 p-5 text-center"
+        style="background:#ddd;border-radius:8px;color:#888;">
+
+          <i class="fa-solid fa-rectangle-ad fa-2x"></i>
+
+          <p class="mt-2 mb-0">
+            Advertisement
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+  <div class="container">
+
+    <div class="row g-4">
+
+      <div class="col-md-6">
+
+        <h3>আজকেরখবর</h3>
+
+        <p>
+          দেশের ও বিশ্বের সর্বশেষ সংবাদ জানতে
+          আমাদের সঙ্গে থাকুন।
+        </p>
+
+      </div>
+
+      <div class="col-md-3">
+
+        <h5 class="text-white">বিভাগ</h5>
+
+        <a href="#">জাতীয়</a>
+        <a href="#">রাজনীতি</a>
+        <a href="#">খেলা</a>
+        <a href="#">বিনোদন</a>
+
+      </div>
+
+      <div class="col-md-3">
+
+        <h5 class="text-white">যোগাযোগ</h5>
+
+        <p>
+          <i class="fa-solid fa-envelope"></i>
+          news@example.com
+        </p>
+
+        <p>
+          <i class="fa-solid fa-phone"></i>
+          +880 1XXX-XXXXXX
+        </p>
+
+      </div>
+
+    </div>
+
+    <hr>
+
+    <p class="text-center mb-0">
+      © 2026 আজকেরখবর — সর্বস্বত্ব সংরক্ষিত
+    </p>
+
+  </div>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

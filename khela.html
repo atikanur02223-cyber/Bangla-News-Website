@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>খেলা | আজকেরখবর</title>
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+
+    *{
+      box-sizing:border-box;
+    }
+
+    body{
+      margin:0;
+      background:#f4f5f7;
+      color:#222;
+      font-family:"Noto Sans Bengali", Arial, sans-serif;
+    }
+
+    /* TOP BAR */
+    .topbar{
+      background:#111;
+      color:#ddd;
+      padding:8px 0;
+      font-size:14px;
+    }
+
+    /* NAVBAR */
+    .navbar{
+      background:#fff;
+      border-bottom:1px solid #ddd;
+    }
+
+    .navbar-brand{
+      color:#d71920 !important;
+      font-size:30px;
+      font-weight:900;
+    }
+
+    .navbar-brand span{
+      color:#222;
+    }
+
+    .nav-link{
+      color:#222 !important;
+      font-weight:600;
+     
+    }
+
+    .nav-link:hover,
+    .nav-link.active{
+      color:#d71920 !important;
+    }
+
+    .search-btn{
+      border:0;
+      background:#d71920;
+      color:white;
+      width:42px;
+      height:42px;
+      border-radius:50%;
+    }
+
+    /* BREAKING */
+    .breaking{
+      background:#d71920;
+      color:#fff;
+      padding:10px 0;
+    }
+
+    .breaking-title{
+      background:#111;
+      padding:7px 15px;
+      font-weight:bold;
+      margin-right:15px;
+    }
+
+    /* PAGE HEADER */
+    .page-header{
+      background:#fff;
+      padding:40px 0;
+      border-bottom:1px solid #ddd;
+    }
+
+    .page-header h1{
+      font-size:42px;
+      font-weight:900;
+      border-left:6px solid #d71920;
+      padding-left:15px;
+      margin:0;
+    }
+
+    .page-header p{
+      color:#777;
+      margin:10px 0 0 22px;
+    }
+
+    /* FEATURED */
+    .featured{
+      background:#fff;
+      margin-top:30px;
+      border-radius:10px;
+      overflow:hidden;
+    }
+
+    .featured img{
+      width:100%;
+      height:430px;
+      object-fit:cover;
+    }
+
+    .featured-content{
+      padding:25px;
+    }
+
+    .tag{
+      display:inline-block;
+      background:#d71920;
+      color:#fff;
+      padding:5px 12px;
+      border-radius:4px;
+      font-size:13px;
+      margin-bottom:10px;
+    }
+
+    .featured h2{
+      font-size:30px;
+      font-weight:900;
+      line-height:1.45;
+    }
+
+    .featured p{
+      color:#777;
+      line-height:1.8;
+    }
+
+    .date{
+      color:#999;
+      font-size:13px;
+    }
+
+    /* SCORE BOX */
+    .score-box{
+      background:#111;
+      color:#fff;
+      padding:25px;
+      border-radius:10px;
+      margin-top:30px;
+    }
+
+    .score-title{
+      color:#d71920;
+      font-weight:800;
+      margin-bottom:20px;
+    }
+
+    .team{
+      text-align:center;
+    }
+
+    .team i{
+      font-size:35px;
+      margin-bottom:8px;
+    }
+
+    .score{
+      font-size:32px;
+      font-weight:900;
+    }
+
+    .vs{
+      color:#999;
+      font-weight:bold;
+    }
+
+    /* SECTION */
+    .section-title{
+      margin:45px 0 20px;
+      border-left:5px solid #d71920;
+      padding-left:12px;
+      font-weight:900;
+    }
+
+    /* NEWS CARD */
+    .news-card{
+      background:#fff;
+      height:100%;
+      border-radius:8px;
+      overflow:hidden;
+      border:1px solid #eee;
+      transition:.3s;
+    }
+
+    .news-card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 8px 22px rgba(0,0,0,.1);
+    }
+
+    .news-card img{
+      width:100%;
+      height:200px;
+      object-fit:cover;
+    }
+
+    .news-content{
+      padding:18px;
+    }
+
+    .news-content h3{
+      font-size:19px;
+      font-weight:800;
+      line-height:1.5;
+    }
+
+    .news-content p{
+      color:#777;
+      font-size:14px;
+      line-height:1.6;
+    }
+
+    /* SIDEBAR */
+    .sidebar{
+      background:#fff;
+      padding:20px;
+      border-radius:8px;
+      margin-top:30px;
+    }
+
+    .sidebar-title{
+      font-size:22px;
+      font-weight:900;
+      border-left:5px solid #d71920;
+      padding-left:10px;
+      margin-bottom:5px;
+    }
+
+    .popular{
+      display:flex;
+      gap:13px;
+      padding:15px 0;
+      border-bottom:1px solid #eee;
+    }
+
+    .popular img{
+      width:95px;
+      height:70px;
+      object-fit:cover;
+      border-radius:5px;
+    }
+
+    .popular h6{
+      font-weight:700;
+      line-height:1.4;
+      margin:0;
+    }
+
+    /* SPORTS CATEGORIES */
+    .sports-menu{
+      background:#fff;
+      padding:15px;
+      border-radius:8px;
+      margin-top:30px;
+    }
+
+    .sports-menu a{
+      display:inline-block;
+      text-decoration:none;
+      color:#333;
+      border:1px solid #ddd;
+      padding:8px 15px;
+      border-radius:20px;
+      margin:4px;
+      font-size:14px;
+    }
+
+    .sports-menu a:hover{
+      background:#d71920;
+      border-color:#d71920;
+      color:#fff;
+    }
+
+    /* PAGINATION */
+    .page-link{
+      color:#d71920;
+    }
+
+    .page-item.active .page-link{
+      background:#d71920;
+      border-color:#d71920;
+      color:#fff;
+    }
+
+    /* FOOTER */
+    footer{
+      background:#111;
+      color:#aaa;
+      padding:50px 0 20px;
+      margin-top:60px;
+    }
+
+    footer h3{
+      color:#fff;
+      font-weight:900;
+    }
+
+    footer a{
+      display:block;
+      color:#aaa;
+      text-decoration:none;
+      margin:8px 0;
+    }
+
+    footer a:hover{
+      color:#fff;
+    }
+
+    @media(max-width:768px){
+
+      .page-header h1{
+        font-size:32px;
+      }
+
+      .featured img{
+        height:300px;
+      }
+
+      .featured h2{
+        font-size:24px;
+      }
+
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+
+<!-- TOP BAR -->
+<div class="topbar">
+
+  <div class="container d-flex justify-content-between">
+
+    <span>
+      শনিবার, ২৯ আগস্ট ২০২৬
+    </span>
+
+    <span>
+      <i class="fa-solid fa-cloud-sun"></i>
+      ঢাকা ৩১°C
+    </span>
+
+  </div>
+
+</div>
+
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+
+  <div class="container">
+
+    <a class="navbar-brand" href="#">
+      আজকের<span>খবর</span>
+    </a>
+
+    <button
+      class="navbar-toggler"
+      data-bs-toggle="collapse"
+      data-bs-target="#menu">
+
+      <span class="navbar-toggler-icon"></span>
+
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+
+      <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">হোম</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="jatio.html">জাতীয়</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="rajniti.html">রাজনীতি</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="antorjatik.html">আন্তর্জাতিক</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="khela.html">খেলা</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="binodon.html">বিনোদন</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="projukti.html">প্রযুক্তি</a>
+        </li>
+
+      </ul>
+
+      <button class="search-btn ms-lg-3 mt-3 mt-lg-0">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+
+    </div>
+
+  </div>
+
+</nav>
+
+
+<!-- BREAKING NEWS -->
+<div class="breaking">
+
+  <div class="container d-flex align-items-center">
+
+    <span class="breaking-title">
+      ব্রেকিং নিউজ
+    </span>
+
+    <marquee>
+      দেশের বিভিন্ন স্থানে বৃষ্টির সম্ভাবনা | নতুন শিক্ষাবর্ষে শিক্ষা প্রতিষ্ঠানে নতুন পরিকল্পনা | খেলাধুলায় ব্যস্ত সময় পার করছে বাংলাদেশ
+    </marquee>
+
+  </div>
+
+</div>
+
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+
+  <div class="container">
+
+    <h1>খেলা</h1>
+
+    <p>
+      ক্রিকেট, ফুটবলসহ বিশ্বের সব খেলার সর্বশেষ খবর
+    </p>
+
+  </div>
+
+</div>
+
+
+<!-- MAIN -->
+<section>
+
+  <div class="container">
+
+    <div class="row g-4">
+
+
+      <!-- LEFT -->
+      <div class="col-lg-8">
+
+
+        <!-- FEATURED -->
+        <div class="featured">
+
+          <img
+          src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1200&q=80"
+          alt="খেলার খবর">
+
+          <div class="featured-content">
+
+            <span class="tag">
+              ক্রিকেট
+            </span>
+
+            <h2>
+              দুর্দান্ত পারফরম্যান্সে বড় জয় পেল বাংলাদেশ
+            </h2>
+
+            <p>
+              ম্যাচের শুরু থেকেই দারুণ ছন্দে থাকা বাংলাদেশ দল
+              ব্যাটিং ও বোলিংয়ে অসাধারণ পারফরম্যান্স দেখিয়ে
+              গুরুত্বপূর্ণ জয় তুলে নিয়েছে।
+            </p>
+
+            <span class="date">
+              <i class="fa-regular fa-clock"></i>
+              ১ ঘণ্টা আগে
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- SCORE -->
+        <div class="score-box">
+
+          <div class="score-title">
+            <i class="fa-solid fa-trophy"></i>
+            সর্বশেষ স্কোর
+          </div>
+
+          <div class="row align-items-center">
+
+            <div class="col-5 team">
+
+              <i class="fa-solid fa-shirt"></i>
+
+              <h5>বাংলাদেশ</h5>
+
+              <div class="score">
+                ২৭৮/৬
+              </div>
+
+            </div>
+
+
+            <div class="col-2 text-center">
+
+              <div class="vs">
+                VS
+              </div>
+
+              <small>
+                শেষ
+              </small>
+
+            </div>
+
+
+            <div class="col-5 team">
+
+              <i class="fa-solid fa-shirt"></i>
+
+              <h5>প্রতিপক্ষ</h5>
+
+              <div class="score">
+                ২৪৩
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- LATEST -->
+        <h3 class="section-title">
+          খেলার সর্বশেষ খবর
+        </h3>
+
+
+        <div class="row g-4">
+
+
+          <!-- CARD 1 -->
+          <div class="col-md-6">
+
+            <div class="news-card">
+
+              <img
+              src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=700&q=80">
+
+              <div class="news-content">
+
+                <span class="tag">
+                  ফুটবল
+                </span>
+
+                <h3>
+                  গুরুত্বপূর্ণ ম্যাচে জয় পেতে মাঠে নামছে দুই দল
+                </h3>
+
+                <p>
+                  ম্যাচ ঘিরে সমর্থকদের মধ্যে তৈরি হয়েছে ব্যাপক
+                  আগ্রহ ও উত্তেজনা।
+                </p>
+
+                <span class="date">
+                  ২ ঘণ্টা আগে
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- CARD 2 -->
+          <div class="col-md-6">
+
+            <div class="news-card">
+
+              <img
+              src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=700&q=80">
+
+              <div class="news-content">
+
+                <span class="tag">
+                  ক্রিকেট
+                </span>
+
+                <h3>
+                  সিরিজের পরবর্তী ম্যাচ নিয়ে শুরু হয়েছে প্রস্তুতি
+                </h3>
+
+                <p>
+                  গুরুত্বপূর্ণ ম্যাচ সামনে রেখে অনুশীলনে ব্যস্ত
+                  খেলোয়াড়রা।
+                </p>
+
+                <span class="date">
+                  ৩ ঘণ্টা আগে
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- CARD 3 -->
+          <div class="col-md-6">
+
+            <div class="news-card">
+
+              <img
+              src="https://images.unsplash.com/photo-1518604666860-9ed391f76460?auto=format&fit=crop&w=700&q=80">
+
+              <div class="news-content">
+
+                <span class="tag">
+                  টেনিস
+                </span>
+
+                <h3>
+                  টুর্নামেন্টে দুর্দান্ত পারফরম্যান্সে জয়
+                </h3>
+
+                <p>
+                  দারুণ খেলায় প্রতিপক্ষকে হারিয়ে পরের রাউন্ডে
+                  জায়গা করে নিয়েছেন খেলোয়াড়।
+                </p>
+
+                <span class="date">
+                  ৪ ঘণ্টা আগে
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- CARD 4 -->
+          <div class="col-md-6">
+
+            <div class="news-card">
+
+              <img
+              src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=700&q=80">
+
+              <div class="news-content">
+
+                <span class="tag">
+                  ফুটবল
+                </span>
+
+                <h3>
+                  নতুন মৌসুমের জন্য দল গোছাতে ব্যস্ত ক্লাবগুলো
+                </h3>
+
+                <p>
+                  নতুন খেলোয়াড় সংগ্রহ ও দলীয় প্রস্তুতি নিয়ে
+                  ব্যস্ত সময় পার করছে ক্লাবগুলো।
+                </p>
+
+                <span class="date">
+                  ৫ ঘণ্টা আগে
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- CARD 5 -->
+          <div class="col-md-6">
+
+            <div class="news-card">
+
+              <img
+              src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=700&q=80">
+
+              <div class="news-content">
+
+                <span class="tag">
+                  অ্যাথলেটিক্স
+                </span>
+
+                <h3>
+                  আন্তর্জাতিক প্রতিযোগিতায় নতুন রেকর্ডের আশা
+                </h3>
+
+                <p>
+                  প্রতিযোগিতার জন্য দীর্ঘদিন ধরে প্রস্তুতি নিচ্ছেন
+                  অ্যাথলেটরা।
+                </p>
+
+                <span class="date">
+                  ৬ ঘণ্টা আগে
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- CARD 6 -->
+          <div class="col-md-6">
+
+            <div class="news-card">
+
+              <img
+              src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=700&q=80">
+
+              <div class="news-content">
+
+                <span class="tag">
+                  স্পোর্টস
+                </span>
+
+                <h3>
+                  খেলাধুলায় তরুণদের অংশগ্রহণ বাড়ছে
+                </h3>
+
+                <p>
+                  বিভিন্ন খেলায় তরুণদের আগ্রহ ও অংশগ্রহণ
+                  দিন দিন বাড়ছে।
+                </p>
+
+                <span class="date">
+                  ৭ ঘণ্টা আগে
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+        </div>
+
+
+        <!-- PAGINATION -->
+        <nav class="mt-5">
+
+          <ul class="pagination justify-content-center">
+
+            <li class="page-item disabled">
+              <a class="page-link">আগের</a>
+            </li>
+
+            <li class="page-item active">
+              <a class="page-link">১</a>
+            </li>
+
+            <li class="page-item">
+              <a class="page-link">২</a>
+            </li>
+
+            <li class="page-item">
+              <a class="page-link">৩</a>
+            </li>
+
+            <li class="page-item">
+              <a class="page-link">পরের</a>
+            </li>
+
+          </ul>
+
+        </nav>
+
+      </div>
+
+
+      <!-- RIGHT SIDEBAR -->
+      <div class="col-lg-4">
+
+
+        <!-- SPORTS MENU -->
+        <div class="sports-menu">
+
+          <h3 class="sidebar-title">
+            খেলার বিভাগ
+          </h3>
+
+          <a href="#">ক্রিকেট</a>
+          <a href="#">ফুটবল</a>
+          <a href="#">টেনিস</a>
+          <a href="#">অ্যাথলেটিক্স</a>
+          <a href="#">দেশীয় খেলা</a>
+          <a href="#">আন্তর্জাতিক</a>
+
+        </div>
+
+
+        <!-- POPULAR -->
+        <div class="sidebar">
+
+          <h3 class="sidebar-title">
+            জনপ্রিয় খবর
+          </h3>
+
+
+          <div class="popular">
+
+            <img
+            src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=300&q=80">
+
+            <h6>
+              বাংলাদেশের দুর্দান্ত জয় নিয়ে উচ্ছ্বাস
+            </h6>
+
+          </div>
+
+
+          <div class="popular">
+
+            <img
+            src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=300&q=80">
+
+            <h6>
+              গুরুত্বপূর্ণ ফুটবল ম্যাচের প্রস্তুতি
+            </h6>
+
+          </div>
+
+
+          <div class="popular">
+
+            <img
+            src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=300&q=80">
+
+            <h6>
+              পরবর্তী ক্রিকেট ম্যাচ নিয়ে আলোচনা
+            </h6>
+
+          </div>
+
+
+          <div class="popular">
+
+            <img
+            src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=300&q=80">
+
+            <h6>
+              নতুন মৌসুমের প্রস্তুতিতে ক্লাবগুলো
+            </h6>
+
+          </div>
+
+
+          <div class="popular">
+
+            <img
+            src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=300&q=80">
+
+            <h6>
+              খেলাধুলায় তরুণদের আগ্রহ বাড়ছে
+            </h6>
+
+          </div>
+
+        </div>
+
+
+        <!-- AD -->
+        <div
+        class="text-center p-5 mt-4"
+        style="background:#ddd;border-radius:8px;color:#888;">
+
+          <i class="fa-solid fa-rectangle-ad fa-2x"></i>
+
+          <p class="mb-0 mt-2">
+            Advertisement
+          </p>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+  <div class="container">
+
+    <div class="row g-4">
+
+      <div class="col-md-6">
+
+        <h3>আজকেরখবর</h3>
+
+        <p>
+          দেশের ও বিশ্বের সর্বশেষ সংবাদ জানতে
+          আমাদের সঙ্গে থাকুন।
+        </p>
+
+      </div>
+
+
+      <div class="col-md-3">
+
+        <h5 class="text-white">
+          বিভাগ
+        </h5>
+
+        <a href="#">জাতীয়</a>
+        <a href="#">রাজনীতি</a>
+        <a href="#">আন্তর্জাতিক</a>
+        <a href="#">খেলা</a>
+
+      </div>
+
+
+      <div class="col-md-3">
+
+        <h5 class="text-white">
+          যোগাযোগ
+        </h5>
+
+        <p>
+          <i class="fa-solid fa-envelope"></i>
+          news@example.com
+        </p>
+
+        <p>
+          <i class="fa-solid fa-phone"></i>
+          +880 1XXX-XXXXXX
+        </p>
+
+      </div>
+
+    </div>
+
+    <hr>
+
+    <p class="text-center mb-0">
+      © 2026 আজকেরখবর — সর্বস্বত্ব সংরক্ষিত
+    </p>
+
+  </div>
+
+</footer>
+
+
+<!-- Bootstrap JS -->
+<script
+src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>রাজনীতি | আজকেরখবর</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+
+    *{
+      box-sizing:border-box;
+    }
+
+    body{
+      margin:0;
+      background:#f4f4f4;
+      color:#222;
+      font-family:"Noto Sans Bengali", Arial, sans-serif;
+    }
+
+    /* TOP */
+    .topbar{
+      background:#111;
+      color:#ddd;
+      padding:8px 0;
+      font-size:14px;
+    }
+
+    /* NAVBAR */
+    .navbar{
+      background:#fff;
+      border-bottom:1px solid #ddd;
+    }
+
+    .navbar-brand{
+      color:#d71920 !important;
+      font-size:30px;
+      font-weight:900;
+    }
+
+    .navbar-brand span{
+      color:#222;
+    }
+
+    .nav-link{
+      color:#222 !important;
+      font-weight:600;
+    }
+
+    .nav-link:hover,
+    .nav-link.active{
+      color:#d71920 !important;
+    }
+
+    .search-btn{
+      border:0;
+      background:#d71920;
+      color:white;
+      width:42px;
+      height:42px;
+      border-radius:50%;
+    }
+
+    /* BREAKING */
+    .breaking{
+      background:#d71920;
+      color:white;
+      padding:9px 0;
+    }
+
+    .breaking-title{
+      background:#111;
+      padding:7px 14px;
+      font-weight:bold;
+      margin-right:12px;
+    }
+
+    /* HEADER */
+    .category-header{
+      background:white;
+      padding:40px 0;
+      border-bottom:1px solid #ddd;
+    }
+
+    .category-header h1{
+      font-size:42px;
+      font-weight:900;
+      border-left:6px solid #d71920;
+      padding-left:15px;
+      margin:0;
+    }
+
+    .category-header p{
+      color:#777;
+      margin:10px 0 0 22px;
+    }
+
+    /* FEATURE */
+    .feature{
+      margin-top:30px;
+      background:white;
+      border-radius:10px;
+      overflow:hidden;
+    }
+
+    .feature img{
+      width:100%;
+      height:430px;
+      object-fit:cover;
+    }
+
+    .feature-content{
+      padding:25px;
+    }
+
+    .tag{
+      background:#d71920;
+      color:white;
+      padding:5px 12px;
+      display:inline-block;
+      border-radius:4px;
+      font-size:13px;
+      margin-bottom:10px;
+    }
+
+    .feature h2{
+      font-size:30px;
+      font-weight:900;
+      line-height:1.45;
+    }
+
+    .feature p{
+      color:#777;
+      line-height:1.8;
+    }
+
+    .date{
+      color:#999;
+      font-size:13px;
+    }
+
+    /* SECTION */
+    .section-title{
+      margin:45px 0 20px;
+      border-left:5px solid #d71920;
+      padding-left:12px;
+      font-weight:900;
+    }
+
+    /* NEWS CARD */
+    .news-card{
+      background:#fff;
+      height:100%;
+      border-radius:8px;
+      overflow:hidden;
+      border:1px solid #eee;
+      transition:.3s;
+    }
+
+    .news-card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 8px 22px rgba(0,0,0,.1);
+    }
+
+    .news-card img{
+      width:100%;
+      height:200px;
+      object-fit:cover;
+    }
+
+    .news-content{
+      padding:18px;
+    }
+
+    .news-content h3{
+      font-size:19px;
+      font-weight:800;
+      line-height:1.5;
+    }
+
+    .news-content p{
+      color:#777;
+      font-size:14px;
+      line-height:1.6;
+    }
+
+    /* SIDEBAR */
+    .sidebar{
+      background:white;
+      padding:20px;
+      border-radius:8px;
+      margin-top:30px;
+    }
+
+    .sidebar h3{
+      font-size:22px;
+      font-weight:900;
+      border-left:5px solid #d71920;
+      padding-left:10px;
+      margin-bottom:5px;
+    }
+
+    .popular{
+      display:flex;
+      gap:13px;
+      padding:15px 0;
+      border-bottom:1px solid #eee;
+    }
+
+    .popular img{
+      width:95px;
+      height:70px;
+      object-fit:cover;
+      border-radius:5px;
+    }
+
+    .popular h6{
+      font-weight:700;
+      line-height:1.4;
+      margin:0;
+    }
+
+    /* QUOTE */
+    .quote{
+      background:#111;
+      color:white;
+      padding:30px;
+      border-radius:8px;
+      margin-top:25px;
+    }
+
+    .quote i{
+      color:#d71920;
+      font-size:25px;
+    }
+
+    .quote p{
+      font-size:18px;
+      line-height:1.7;
+      margin-top:15px;
+    }
+
+    /* PAGINATION */
+    .page-link{
+      color:#d71920;
+    }
+
+    .page-item.active .page-link{
+      background:#d71920;
+      border-color:#d71920;
+      color:white;
+    }
+
+    /* FOOTER */
+    footer{
+      margin-top:60px;
+      background:#111;
+      color:#aaa;
+      padding:50px 0 20px;
+    }
+
+    footer h3{
+      color:white;
+      font-weight:900;
+    }
+
+    footer a{
+      display:block;
+      text-decoration:none;
+      color:#aaa;
+      margin:8px 0;
+    }
+
+    footer a:hover{
+      color:white;
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+
+<!-- TOP BAR -->
+<div class="topbar">
+
+  <div class="container d-flex justify-content-between">
+
+    <span>
+      শনিবার, ২৯ আগস্ট ২০২৬
+    </span>
+
+    <span>
+      <i class="fa-solid fa-cloud-sun"></i>
+      ঢাকা ৩১°C
+    </span>
+
+  </div>
+
+</div>
+
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+
+  <div class="container">
+
+    <a class="navbar-brand" href="#">
+      আজকের<span>খবর</span>
+    </a>
+
+    <button
+      class="navbar-toggler"
+      data-bs-toggle="collapse"
+      data-bs-target="#menu">
+
+      <span class="navbar-toggler-icon"></span>
+
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+
+      <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">হোম</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="jatio.html">জাতীয়</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="rajniti.html">রাজনীতি</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="antorjatik.html">আন্তর্জাতিক</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="khela.html">খেলা</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="binodon.html">বিনোদন</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="projukti.html">প্রযুক্তি</a>
+        </li>
+
+      </ul>
+
+      <button class="search-btn ms-lg-3 mt-3 mt-lg-0">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+
+    </div>
+
+  </div>
+
+</nav>
+
+
+<!-- BREAKING NEWS -->
+<div class="breaking">
+
+  <div class="container d-flex align-items-center">
+
+    <span class="breaking-title">
+      ব্রেকিং নিউজ
+    </span>
+
+    <marquee>
+      দেশের বিভিন্ন স্থানে বৃষ্টির সম্ভাবনা | নতুন শিক্ষাবর্ষে শিক্ষা প্রতিষ্ঠানে নতুন পরিকল্পনা | খেলাধুলায় ব্যস্ত সময় পার করছে বাংলাদেশ
+    </marquee>
+
+  </div>
+
+</div>
+
+
+<!-- CATEGORY HEADER -->
+<header class="category-header">
+
+  <div class="container">
+
+    <h1>রাজনীতি</h1>
+
+    <p>
+      দেশের রাজনৈতিক অঙ্গনের সর্বশেষ খবর, বিশ্লেষণ ও আপডেট
+    </p>
+
+  </div>
+
+</header>
+
+
+<!-- MAIN CONTENT -->
+<section>
+
+  <div class="container">
+
+    <div class="row g-4">
+
+
+      <!-- LEFT CONTENT -->
+      <div class="col-lg-8">
+
+
+        <!-- FEATURED -->
+        <div class="feature">
+
+          <img
+          src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1200&q=80"
+          alt="রাজনৈতিক সংবাদ">
+
+          <div class="feature-content">
+
+            <span class="tag">
+              রাজনীতি
+            </span>
+
+            <h2>
+              দেশের রাজনৈতিক অঙ্গনে নতুন আলোচনা, সামনে গুরুত্বপূর্ণ সিদ্ধান্ত
+            </h2>
+
+            <p>
+              সাম্প্রতিক রাজনৈতিক পরিস্থিতি ও আগামী দিনের পরিকল্পনা নিয়ে
+              বিভিন্ন মহলে চলছে আলোচনা। সংশ্লিষ্টরা বলছেন,
+              সামনে গুরুত্বপূর্ণ কিছু সিদ্ধান্ত আসতে পারে।
+            </p>
+
+            <span class="date">
+              <i class="fa-regular fa-clock"></i>
+              ২ ঘণ্টা আগে
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- LATEST -->
+        <h3 class="section-title">
+          রাজনীতির সর্বশেষ খবর
+        </h3>
+
+
+        <div class="row g-4">
+
+
+          <!-- CARD 1 -->
+          <div class="col-md-6">
+
+            <div class="news-card">
+
+              <img
+              src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=700&q=80">
+
+              <div class="news-content">
+
+                <span class="tag">
+                  রাজনীতি
+                </span>
+
+                <h3>
+                  রাজনৈতিক নেতাদের মধ্যে গুরুত্বপূর্ণ বৈঠক অনুষ্ঠিত
+                </h3>
+
+                <p>
+                  দেশের বর্তমান পরিস্থিতি নিয়ে বৈঠকে বিভিন্ন বিষয়
+                  নিয়ে আলোচনা হয়েছে।
+                </p>
+
+                <span class="date">
+                  ১ ঘণ্টা আগে
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- CARD 2 -->
+          <div class="col-md-6">
+
+            <div class="news-card">
+
+              <img
+              src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=700&q=80">
+
+              <div class="news-content">
+
+                <span class="tag">
+                  রাজনীতি
+                </span>
+
+                <h3>
+                  নতুন রাজনৈতিক কর্মসূচি নিয়ে চলছে প্রস্তুতি
+                </h3>
+
+                <p>
+                  দলীয় পর্যায়ে নতুন কর্মসূচি নিয়ে চলছে আলোচনা ও
+                  প্রস্তুতি।
+                </p>
+
+                <span class="date">
+                  ৩ ঘণ্টা আগে
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- CARD 3 -->
+          <div class="col-md-6">
+
+            <div class="news-card">
+
+              <img
+              src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80">
+
+              <div class="news-content">
+
+                <span class="tag">
+                  রাজনীতি
+                </span>
+
+                <h3>
+                  রাজনৈতিক পরিস্থিতি নিয়ে নেতাদের নতুন বক্তব্য
+                </h3>
+
+                <p>
+                  সাম্প্রতিক বিষয় নিয়ে নিজেদের অবস্থান তুলে ধরেছেন
+                  রাজনৈতিক নেতারা।
+                </p>
+
+                <span class="date">
+                  ৪ ঘণ্টা আগে
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- CARD 4 -->
+          <div class="col-md-6">
+
+            <div class="news-card">
+
+              <img
+              src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=700&q=80">
+
+              <div class="news-content">
+
+                <span class="tag">
+                  জাতীয়
+                </span>
+
+                <h3>
+                  জাতীয় ইস্যুতে রাজনৈতিক দলগুলোর নতুন আলোচনা
+                </h3>
+
+                <p>
+                  গুরুত্বপূর্ণ জাতীয় বিষয় নিয়ে রাজনৈতিক মহলে
+                  চলছে আলোচনা।
+                </p>
+
+                <span class="date">
+                  ৫ ঘণ্টা আগে
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- CARD 5 -->
+          <div class="col-md-6">
+
+            <div class="news-card">
+
+              <img
+              src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=80">
+
+              <div class="news-content">
+
+                <span class="tag">
+                  সংসদ
+                </span>
+
+                <h3>
+                  সংসদীয় কার্যক্রম নিয়ে নতুন পরিকল্পনা
+                </h3>
+
+                <p>
+                  সংসদীয় কার্যক্রম আরও কার্যকর করতে নেওয়া হচ্ছে
+                  বিভিন্ন উদ্যোগ।
+                </p>
+
+                <span class="date">
+                  ৬ ঘণ্টা আগে
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- CARD 6 -->
+          <div class="col-md-6">
+
+            <div class="news-card">
+
+              <img
+              src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=80">
+
+              <div class="news-content">
+
+                <span class="tag">
+                  বিশ্লেষণ
+                </span>
+
+                <h3>
+                  দেশের রাজনীতির বর্তমান পরিস্থিতি নিয়ে বিশ্লেষণ
+                </h3>
+
+                <p>
+                  সাম্প্রতিক রাজনৈতিক পরিবর্তন নিয়ে বিশেষজ্ঞদের
+                  নানা মতামত পাওয়া যাচ্ছে।
+                </p>
+
+                <span class="date">
+                  ৭ ঘণ্টা আগে
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- PAGINATION -->
+        <nav class="mt-5">
+
+          <ul class="pagination justify-content-center">
+
+            <li class="page-item disabled">
+              <a class="page-link">আগের</a>
+            </li>
+
+            <li class="page-item active">
+              <a class="page-link">১</a>
+            </li>
+
+            <li class="page-item">
+              <a class="page-link">২</a>
+            </li>
+
+            <li class="page-item">
+              <a class="page-link">৩</a>
+            </li>
+
+            <li class="page-item">
+              <a class="page-link">পরের</a>
+            </li>
+
+          </ul>
+
+        </nav>
+
+      </div>
+
+
+      <!-- SIDEBAR -->
+      <div class="col-lg-4">
+
+
+        <div class="sidebar">
+
+          <h3>
+            জনপ্রিয় খবর
+          </h3>
+
+
+          <div class="popular">
+
+            <img
+            src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=300&q=80">
+
+            <h6>
+              দেশের রাজনৈতিক অঙ্গনে নতুন আলোচনা
+            </h6>
+
+          </div>
+
+
+          <div class="popular">
+
+            <img
+            src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=300&q=80">
+
+            <h6>
+              নতুন কর্মসূচি নিয়ে দলগুলোর প্রস্তুতি
+            </h6>
+
+          </div>
+
+
+          <div class="popular">
+
+            <img
+            src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=300&q=80">
+
+            <h6>
+              রাজনৈতিক নেতাদের গুরুত্বপূর্ণ বৈঠক
+            </h6>
+
+          </div>
+
+
+          <div class="popular">
+
+            <img
+            src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=300&q=80">
+
+            <h6>
+              জাতীয় ইস্যুতে নতুন আলোচনা
+            </h6>
+
+          </div>
+
+
+          <div class="popular">
+
+            <img
+            src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=300&q=80">
+
+            <h6>
+              রাজনীতির বর্তমান পরিস্থিতি নিয়ে বিশ্লেষণ
+            </h6>
+
+          </div>
+
+        </div>
+
+
+        <!-- QUOTE -->
+        <div class="quote">
+
+          <i class="fa-solid fa-quote-left"></i>
+
+          <p>
+            “দেশের উন্নয়ন ও মানুষের কল্যাণে
+            দায়িত্বশীল রাজনৈতিক অংশগ্রহণ গুরুত্বপূর্ণ।”
+          </p>
+
+        </div>
+
+
+        <!-- AD -->
+        <div class="text-center p-5 mt-4"
+        style="background:#ddd;border-radius:8px;color:#888;">
+
+          <i class="fa-solid fa-rectangle-ad fa-2x"></i>
+
+          <p class="mb-0 mt-2">
+            Advertisement
+          </p>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+  <div class="container">
+
+    <div class="row g-4">
+
+      <div class="col-md-6">
+
+        <h3>
+          আজকেরখবর
+        </h3>
+
+        <p>
+          দেশের ও বিশ্বের সর্বশেষ সংবাদ জানতে
+          আমাদের সঙ্গে থাকুন।
+        </p>
+
+      </div>
+
+
+      <div class="col-md-3">
+
+        <h5 class="text-white">
+          বিভাগ
+        </h5>
+
+        <a href="#">জাতীয়</a>
+        <a href="#">রাজনীতি</a>
+        <a href="#">খেলা</a>
+        <a href="#">বিনোদন</a>
+
+      </div>
+
+
+      <div class="col-md-3">
+
+        <h5 class="text-white">
+          যোগাযোগ
+        </h5>
+
+        <p>
+          <i class="fa-solid fa-envelope"></i>
+          news@example.com
+        </p>
+
+        <p>
+          <i class="fa-solid fa-phone"></i>
+          +880 1XXX-XXXXXX
+        </p>
+
+      </div>
+
+    </div>
+
+    <hr>
+
+    <p class="text-center mb-0">
+      © 2026 আজকেরখবর — সর্বস্বত্ব সংরক্ষিত
+    </p>
+
+  </div>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+```
